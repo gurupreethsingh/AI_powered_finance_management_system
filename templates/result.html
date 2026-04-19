@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Prediction Result{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="rounded-5 p-4 p-md-5 border shadow-lg"
+            style="background: linear-gradient(135deg, rgba(59,130,246,0.20), rgba(139,92,246,0.14)); border-color: rgba(255,255,255,0.08) !important;">
+
+            <div class="text-center mb-4">
+                <span class="badge rounded-pill px-3 py-2 text-dark fw-semibold"
+                    style="background: linear-gradient(135deg, #fde68a, #67e8f9);">
+                    Prediction Result
+                </span>
+                <h1 class="fw-bold text-white mt-3 mb-2">Candlestick Prediction Output</h1>
+                <p class="text-white-50 mb-0">
+                    Here is the predicted trading signal from the uploaded chart image.
+                </p>
+            </div>
+
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-6">
+                    <div class="rounded-5 p-4 h-100 border shadow-sm"
+                        style="background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.08) !important;">
+                        <h4 class="fw-bold text-white mb-3">Uploaded Image</h4>
+                        <div class="rounded-4 overflow-hidden border"
+                            style="border-color: rgba(255,255,255,0.08) !important;">
+                            <img src="/{{ image_path }}" alt="Uploaded Candlestick" class="img-fluid w-100"
+                                style="max-height: 420px; object-fit: contain; background: white;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="rounded-5 p-4 h-100 border shadow-sm"
+                        style="background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.08) !important;">
+
+                        <h4 class="fw-bold text-white mb-3">Prediction Summary</h4>
+
+                        <div class="rounded-4 p-4 mb-4 border shadow-sm"
+                            style="background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.08) !important;">
+                            <div class="text-white-50 mb-2">Predicted Signal</div>
+                            <div class="display-5 fw-bold
+                                {% if prediction == 'BUY' %}text-success
+                                {% elif prediction == 'SELL' %}text-danger
+                                {% else %}text-warning{% endif %}">
+                                {{ prediction }}
+                            </div>
+                            <div class="text-white-50 mt-2">Confidence: {{ confidence }}%</div>
+                        </div>
+
+                        <h5 class="fw-bold text-white mb-3">Class Probabilities</h5>
+
+                        {% for row in probs %}
+                        <div class="rounded-4 p-3 mb-3" style="background: rgba(255,255,255,0.05);">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="fw-semibold text-white">{{ row.label }}</span>
+                                <span class="text-white-50">{{ row.probability }}%</span>
+                            </div>
+                            <div class="progress" style="height: 10px; background: rgba(255,255,255,0.12);">
+                                <div class="progress-bar
+                                    {% if row.label == 'BUY' %}bg-success
+                                    {% elif row.label == 'SELL' %}bg-danger
+                                    {% else %}bg-warning{% endif %}" role="progressbar"
+                                    style="width: {{ row.probability | int }}%;"
+                                    aria-valuenow="{{ row.probability | int }}" aria-valuemin="0" aria-valuemax="100">
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+
+                        <div class="d-flex flex-wrap gap-2 mt-4">
+                            <a href="{{ url_for('upload_image') }}"
+                                class="btn rounded-pill px-4 py-2 fw-semibold text-dark border-0 shadow"
+                                style="background: linear-gradient(135deg, #86efac, #67e8f9);">
+                                Upload Another Image
+                            </a>
+
+                            <a href="{{ url_for('transactions') }}"
+                                class="btn rounded-pill px-4 py-2 fw-semibold text-white border shadow"
+                                style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.14) !important;">
+                                Back to Transactions
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

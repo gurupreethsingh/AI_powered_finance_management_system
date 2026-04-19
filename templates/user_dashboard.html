@@ -1,0 +1,294 @@
+{% extends "base.html" %}
+{% block title %}User Dashboard | AI Finance Manager{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <div class="rounded-5 p-4 p-md-5 border shadow-lg"
+        style="background: linear-gradient(135deg, rgba(34,197,94,0.20), rgba(6,182,212,0.16)); border-color: rgba(255,255,255,0.08) !important;">
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+            <div>
+                <span class="badge rounded-pill px-3 py-2 text-dark fw-semibold"
+                    style="background: linear-gradient(135deg, #86efac, #67e8f9);">
+                    User Dashboard
+                </span>
+                <h1 class="fw-bold mt-3 mb-2 text-white">Hello, {{ current_user_name }}</h1>
+                <p class="text-white-50 mb-0">
+                    Track your income, expenses, and monthly financial trends in one place.
+                </p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ url_for('add_transaction') }}"
+                    class="btn rounded-pill px-4 py-2 fw-semibold text-dark border-0 shadow"
+                    style="background: linear-gradient(135deg, #86efac, #67e8f9);">
+                    + Add Transaction
+                </a>
+                <a href="{{ url_for('transactions') }}"
+                    class="btn rounded-pill px-4 py-2 fw-semibold text-white border shadow"
+                    style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.14) !important;">
+                    View Transactions
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6 col-xl-3">
+        <div class="rounded-5 p-4 h-100 border shadow"
+            style="background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.08) !important;">
+            <div class="text-white-50 mb-2">Total Balance</div>
+            <div class="display-6 fw-bold text-success">₹{{ '%.2f'|format(total_balance) }}</div>
+            <div class="text-white-50 small">Income minus all expenses</div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="rounded-5 p-4 h-100 border shadow"
+            style="background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.08) !important;">
+            <div class="text-white-50 mb-2">Monthly Income</div>
+            <div class="display-6 fw-bold text-info">₹{{ '%.2f'|format(monthly_income) }}</div>
+            <div class="text-white-50 small">{{ month_start }} to {{ month_end }}</div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="rounded-5 p-4 h-100 border shadow"
+            style="background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.08) !important;">
+            <div class="text-white-50 mb-2">Monthly Expense</div>
+            <div class="display-6 fw-bold text-danger">₹{{ '%.2f'|format(monthly_expense) }}</div>
+            <div class="text-white-50 small">Current month spending</div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="rounded-5 p-4 h-100 border shadow"
+            style="background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.08) !important;">
+            <div class="text-white-50 mb-2">Total Expense</div>
+            <div class="display-6 fw-bold text-warning">₹{{ '%.2f'|format(total_expense) }}</div>
+            <div class="text-white-50 small">Lifetime recorded expenses</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="rounded-5 p-4 border shadow-lg h-100"
+            style="background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.08) !important;">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="fw-bold text-white mb-0">Category-wise Spending</h4>
+                <span class="text-white-50 small">Pie Chart</span>
+            </div>
+            <div style="position: relative; height: 320px;">
+                <canvas id="pieChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="rounded-5 p-4 border shadow-lg h-100"
+            style="background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.08) !important;">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="fw-bold text-white mb-0">Monthly Trend</h4>
+                <span class="text-white-50 small">Line Chart</span>
+            </div>
+            <div style="position: relative; height: 320px;">
+                <canvas id="lineChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="rounded-5 p-4 border shadow-lg h-100"
+            style="background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.08) !important;">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="fw-bold text-white mb-0">Recent Transactions</h4>
+                <a href="{{ url_for('transactions') }}"
+                    class="btn btn-sm rounded-pill px-3 text-dark border-0 shadow-sm"
+                    style="background: linear-gradient(135deg, #a7f3d0, #67e8f9);">
+                    See All
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead>
+                        <tr style="color: rgba(255,255,255,0.7);">
+                            <th class="border-0">Title</th>
+                            <th class="border-0">Type</th>
+                            <th class="border-0">Category</th>
+                            <th class="border-0">Amount</th>
+                            <th class="border-0">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for t in recent_transactions %}
+                        <tr style="color: white;">
+                            <td class="border-0">{{ t.title }}</td>
+                            <td class="border-0">
+                                <span
+                                    class="badge rounded-pill {% if t.transaction_type == 'income' %}bg-success{% else %}bg-danger{% endif %}">
+                                    {{ t.transaction_type }}
+                                </span>
+                            </td>
+                            <td class="border-0">{{ t.category }}</td>
+                            <td class="border-0">₹{{ '%.2f'|format(t.amount) }}</td>
+                            <td class="border-0">{{ t.transaction_date }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="border-0 text-center text-white-50 py-4">
+                                No recent transactions found.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="rounded-5 p-4 border shadow-lg h-100"
+            style="background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.08) !important;">
+            <h4 class="fw-bold text-white mb-3">Quick Summary</h4>
+
+            <div class="rounded-4 p-3 mb-3" style="background: rgba(255,255,255,0.05);">
+                <div class="text-white-50 small mb-1">Total Income</div>
+                <div class="fs-4 fw-bold text-info">₹{{ '%.2f'|format(total_income) }}</div>
+            </div>
+
+            <div class="rounded-4 p-3 mb-3" style="background: rgba(255,255,255,0.05);">
+                <div class="text-white-50 small mb-1">Total Expense</div>
+                <div class="fs-4 fw-bold text-warning">₹{{ '%.2f'|format(total_expense) }}</div>
+            </div>
+
+            <div class="rounded-4 p-3" style="background: rgba(255,255,255,0.05);">
+                <div class="text-white-50 small mb-1">Status</div>
+                <div class="fw-bold {% if total_balance >= 0 %}text-success{% else %}text-danger{% endif %}">
+                    {% if total_balance >= 0 %}
+                    You are in a positive balance.
+                    {% else %}
+                    Expenses are higher than income.
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script id="dashboard-chart-data" type="application/json">
+{
+    "pieLabels": {{ pie_labels | tojson }},
+    "pieValues": {{ pie_values | tojson }},
+    "lineLabels": {{ line_labels | tojson }},
+    "lineIncomeValues": {{ line_income_values | tojson }},
+    "lineExpenseValues": {{ line_expense_values | tojson }}
+}
+</script>
+
+<script>
+    const chartData = JSON.parse(
+        document.getElementById("dashboard-chart-data").textContent
+    );
+
+    const pieLabels = chartData.pieLabels;
+    const pieValues = chartData.pieValues;
+    const lineLabels = chartData.lineLabels;
+    const lineIncomeValues = chartData.lineIncomeValues;
+    const lineExpenseValues = chartData.lineExpenseValues;
+
+    const pieCtx = document.getElementById("pieChart");
+    if (pieCtx) {
+        new Chart(pieCtx, {
+            type: "pie",
+            data: {
+                labels: pieLabels,
+                datasets: [{
+                    data: pieValues,
+                    backgroundColor: [
+                        "#22c55e",
+                        "#3b82f6",
+                        "#f59e0b",
+                        "#ef4444",
+                        "#8b5cf6",
+                        "#14b8a6"
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: "white"
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    const lineCtx = document.getElementById("lineChart");
+    if (lineCtx) {
+        new Chart(lineCtx, {
+            type: "line",
+            data: {
+                labels: lineLabels,
+                datasets: [
+                    {
+                        label: "Income",
+                        data: lineIncomeValues,
+                        borderColor: "#22c55e",
+                        backgroundColor: "rgba(34,197,94,0.15)",
+                        tension: 0.35,
+                        fill: false
+                    },
+                    {
+                        label: "Expense",
+                        data: lineExpenseValues,
+                        borderColor: "#ef4444",
+                        backgroundColor: "rgba(239,68,68,0.15)",
+                        tension: 0.35,
+                        fill: false
+                    }
+                ]
+            },
+            options: {
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: "white"
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: {
+                            color: "white"
+                        },
+                        grid: {
+                            color: "rgba(255,255,255,0.08)"
+                        }
+                    },
+                    y: {
+                        ticks: {
+                            color: "white"
+                        },
+                        grid: {
+                            color: "rgba(255,255,255,0.08)"
+                        }
+                    }
+                }
+            }
+        });
+    }
+</script>
+
+{% endblock %}

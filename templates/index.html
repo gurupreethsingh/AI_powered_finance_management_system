@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Home | AI Finance Manager{% endblock %}
+
+{% block content %}
+<section class="position-relative overflow-hidden rounded-5 shadow-lg p-4 p-md-5 border"
+    style="background: linear-gradient(135deg, rgba(30,41,59,0.92), rgba(15,23,42,0.96)); border-color: rgba(255,255,255,0.08) !important;">
+
+    <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+            <span class="badge rounded-pill px-3 py-2 mb-3 text-dark fw-semibold"
+                style="background: linear-gradient(135deg, #a7f3d0, #67e8f9);">
+                Smart Finance + AI Insights
+            </span>
+
+            <h1 class="display-4 fw-bold mb-3 leading-tight">
+                Manage your money with
+                <span class="text-info">intelligence</span>,
+                clarity, and style.
+            </h1>
+
+            <p class="fs-5 text-white-50 mb-4">
+                Track income, monitor expenses, analyze habits, get AI-based recommendations,
+                and build better financial discipline with a modern personal finance platform.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3">
+                <a href="{{ url_for('register') }}"
+                    class="btn btn-lg rounded-pill px-4 py-3 text-dark border-0 shadow fw-semibold"
+                    style="background: linear-gradient(135deg, #86efac, #67e8f9);">
+                    Get Started
+                </a>
+
+                <a href="{{ url_for('login') }}"
+                    class="btn btn-lg rounded-pill px-4 py-3 text-white border shadow fw-semibold"
+                    style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.14) !important;">
+                    Login
+                </a>
+            </div>
+
+            <div class="row g-3 mt-4">
+                <div class="col-sm-4">
+                    <div class="rounded-4 p-3 h-100 border shadow-sm"
+                        style="background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.08) !important;">
+                        <div class="fs-4 fw-bold text-info">24/7</div>
+                        <div class="text-white-50">AI Guidance</div>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="rounded-4 p-3 h-100 border shadow-sm"
+                        style="background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.08) !important;">
+                        <div class="fs-4 fw-bold text-success">Secure</div>
+                        <div class="text-white-50">Role-based Access</div>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="rounded-4 p-3 h-100 border shadow-sm"
+                        style="background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.08) !important;">
+                        <div class="fs-4 fw-bold text-warning">Smart</div>
+                        <div class="text-white-50">Expense Trends</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="rounded-5 overflow-hidden border shadow-lg animate-floaty"
+                style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.08) !important;">
+                <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80"
+                    alt="Finance Dashboard" class="img-fluid w-100"
+                    style="height: 100%; min-height: 420px; object-fit: cover;" />
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mt-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="rounded-5 p-4 h-100 border shadow"
+                style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.08) !important;">
+                <div class="fs-2 mb-3">💰</div>
+                <h4 class="fw-bold text-white">Track Income & Expenses</h4>
+                <p class="text-white-50 mb-0">
+                    Add, edit, and monitor transactions with categories and monthly summaries.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="rounded-5 p-4 h-100 border shadow"
+                style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.08) !important;">
+                <div class="fs-2 mb-3">🤖</div>
+                <h4 class="fw-bold text-white">AI Financial Insights</h4>
+                <p class="text-white-50 mb-0">
+                    Detect overspending, predict future patterns, and receive tailored savings tips.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="rounded-5 p-4 h-100 border shadow"
+                style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.08) !important;">
+                <div class="fs-2 mb-3">📊</div>
+                <h4 class="fw-bold text-white">Interactive Dashboards</h4>
+                <p class="text-white-50 mb-0">
+                    Visualize category-wise spending, monthly trends, and budget progress in one place.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

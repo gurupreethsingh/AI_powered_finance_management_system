@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Upload Candlestick Image{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+        <div class="rounded-5 p-4 p-md-5 border shadow-lg"
+            style="background: linear-gradient(135deg, rgba(59,130,246,0.20), rgba(16,185,129,0.14)); border-color: rgba(255,255,255,0.08) !important;">
+
+            <div class="text-center mb-4">
+                <span class="badge rounded-pill px-3 py-2 text-dark fw-semibold"
+                    style="background: linear-gradient(135deg, #fde68a, #67e8f9);">
+                    Candlestick Prediction
+                </span>
+                <h1 class="fw-bold text-white mt-3 mb-2">📈 Upload Candlestick Image</h1>
+                <p class="text-white-50 mb-0">
+                    Upload a candlestick chart image and get a prediction: HOLD, BUY, or SELL.
+                </p>
+            </div>
+
+            {% if not model_loaded %}
+            <div class="alert alert-danger rounded-4 border-0 mb-4">
+                <strong>Model not loaded.</strong><br>
+                {{ model_error }}
+            </div>
+            {% endif %}
+
+            <div class="rounded-5 p-4 border shadow-sm"
+                style="background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.08) !important;">
+                <form action="{{ url_for('candlestick_predict') }}" method="POST" enctype="multipart/form-data">
+                    <div class="mb-4">
+                        <label class="form-label text-white fw-semibold">Choose Chart Image</label>
+                        <input type="file" name="image" accept=".png,.jpg,.jpeg,.webp"
+                            class="form-control form-control-lg rounded-4 border-0 shadow-sm" required
+                            style="background: rgba(255,255,255,0.92);">
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="submit" class="btn rounded-pill px-4 py-2 fw-semibold text-dark border-0 shadow"
+                            style="background: linear-gradient(135deg, #86efac, #67e8f9);" {% if not model_loaded
+                            %}disabled{% endif %}>
+                            Predict Signal
+                        </button>
+
+                        <a href="{{ url_for('transactions') }}"
+                            class="btn rounded-pill px-4 py-2 fw-semibold text-white border shadow"
+                            style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.14) !important;">
+                            Back to Transactions
+                        </a>
+                    </div>
+                </form>
+            </div>
+
+            <div class="mt-4 rounded-5 p-4 border shadow-sm"
+                style="background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.08) !important;">
+                <h5 class="fw-bold text-white mb-3">How it works</h5>
+                <div class="text-white-50">
+                    <div class="mb-2">• Upload a candlestick chart image.</div>
+                    <div class="mb-2">• The model preprocesses the image into grayscale 40×40 format.</div>
+                    <div class="mb-2">• The classifier predicts one of these labels: <strong>HOLD</strong>,
+                        <strong>BUY</strong>, or <strong>SELL</strong>.</div>
+                    <div>• You will also see confidence scores for all classes.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

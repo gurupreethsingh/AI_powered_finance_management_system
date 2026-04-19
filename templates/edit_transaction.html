@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Edit Transaction{% endblock %}
+
+{% block content %}
+
+<h2>Edit Transaction</h2>
+
+<form method="POST">
+
+    <select name="transaction_type" class="form-control mb-3" required>
+        <option value="income" {% if transaction.transaction_type=='income' %}selected{% endif %}>Income</option>
+        <option value="expense" {% if transaction.transaction_type=='expense' %}selected{% endif %}>Expense</option>
+    </select>
+
+    <input name="title" value="{{ transaction.title }}" class="form-control mb-3">
+
+    <input name="amount" value="{{ transaction.amount }}" class="form-control mb-3">
+
+    <input type="date" name="transaction_date" value="{{ transaction.transaction_date }}" class="form-control mb-3">
+
+    <select name="category" class="form-control mb-3">
+        {% for c in expense_categories %}
+        <option value="{{ c }}" {% if transaction.category==c %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+    </select>
+
+    <textarea name="notes" class="form-control mb-3">{{ transaction.notes }}</textarea>
+
+    <button class="btn btn-primary">Update</button>
+
+</form>
+
+{% endblock %}

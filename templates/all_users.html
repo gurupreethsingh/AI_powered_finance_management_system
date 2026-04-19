@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+{% block title %}All Users | AI Finance Manager{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <div class="rounded-5 p-4 p-md-5 border shadow-lg"
+        style="background: linear-gradient(135deg, rgba(59,130,246,0.22), rgba(16,185,129,0.14)); border-color: rgba(255,255,255,0.08) !important;">
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+            <div>
+                <span class="badge rounded-pill px-3 py-2 text-dark fw-semibold"
+                    style="background: linear-gradient(135deg, #a7f3d0, #67e8f9);">
+                    User Management
+                </span>
+                <h1 class="fw-bold mt-3 mb-2 text-white">All Users</h1>
+                <p class="text-white-50 mb-0">
+                    View, update, soft delete, hard delete, restore, and manage all registered users.
+                </p>
+            </div>
+            <div>
+                <a href="{{ url_for('super_admin_dashboard') }}"
+                    class="btn rounded-pill px-4 py-2 fw-semibold text-dark border-0 shadow"
+                    style="background: linear-gradient(135deg, #a7f3d0, #67e8f9);">
+                    Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="rounded-5 p-4 border shadow-lg mb-4"
+    style="background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.08) !important;">
+    <div class="d-flex flex-wrap gap-3">
+        <form method="POST" action="{{ url_for('delete_all_users_soft') }}">
+            <button type="submit" class="btn rounded-pill px-4 fw-semibold text-dark border-0 shadow-sm"
+                style="background: linear-gradient(135deg, #fde68a, #fca5a5);">
+                Soft Delete All Normal Users
+            </button>
+        </form>
+
+        <form method="POST" action="{{ url_for('delete_all_users_hard') }}">
+            <button type="submit" class="btn rounded-pill px-4 fw-semibold text-white border-0 shadow-sm"
+                style="background: linear-gradient(135deg, #ef4444, #b91c1c);">
+                Hard Delete All Normal Users
+            </button>
+        </form>
+    </div>
+</div>
+
+<div class="rounded-5 p-4 border shadow-lg mb-5"
+    style="background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.08) !important;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold text-white mb-0">Active Users</h3>
+        <span class="text-white-50">{{ active_users|length }} users</span>
+    </div>
+
+    <form method="POST">
+        <div class="d-flex flex-wrap gap-3 mb-3">
+            <button formaction="{{ url_for('soft_delete_users') }}" type="submit"
+                class="btn rounded-pill px-4 fw-semibold text-dark border-0 shadow-sm"
+                style="background: linear-gradient(135deg, #fde68a, #fca5a5);">
+                Soft Delete Selected
+            </button>
+
+            <button formaction="{{ url_for('hard_delete_users') }}" type="submit"
+                class="btn rounded-pill px-4 fw-semibold text-white border-0 shadow-sm"
+                style="background: linear-gradient(135deg, #ef4444, #b91c1c);">
+                Hard Delete Selected
+            </button>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr style="color: rgba(255,255,255,0.7);">
+                        <th class="border-0">
+                            <input type="checkbox" id="selectAllActive" class="form-check-input">
+                        </th>
+                        <th class="border-0">ID</th>
+                        <th class="border-0">Name</th>
+                        <th class="border-0">Email</th>
+                        <th class="border-0">Role</th>
+                        <th class="border-0">Created</th>
+                        <th class="border-0">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in active_users %}
+                    <tr style="color: white;">
+                        <td class="border-0">
+                            {% if user.id != current_user_id %}
+                            <input type="checkbox" name="selected_users" value="{{ user.id }}"
+                                class="form-check-input active-user-checkbox">
+                            {% endif %}
+                        </td>
+                        <td class="border-0">{{ user.id }}</td>
+                        <td class="border-0">
+                            <a href="{{ url_for('update_role', user_id=user.id) }}"
+                                class="text-decoration-none text-info fw-semibold">
+                                {{ user.full_name }}
+                            </a>
+                        </td>
+                        <td class="border-0">{{ user.email }}</td>
+                        <td class="border-0">
+                            <span
+                                class="badge rounded-pill text-dark {% if user.role == 'superadmin' %}bg-warning{% else %}bg-info{% endif %}">
+                                {{ user.role }}
+                            </span>
+                        </td>
+                        <td class="border-0">{{ user.created_at }}</td>
+                        <td class="border-0">
+                            <a href="{{ url_for('update_role', user_id=user.id) }}"
+                                class="btn btn-sm rounded-pill px-3 fw-semibold text-dark border-0 shadow-sm"
+                                style="background: linear-gradient(135deg, #a7f3d0, #67e8f9);">
+                                Update Role
+                            </a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center text-white-50 border-0 py-4">No active users found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </form>
+</div>
+
+<div class="rounded-5 p-4 border shadow-lg"
+    style="background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.08) !important;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold text-white mb-0">Soft Deleted Users</h3>
+        <span class="text-white-50">{{ deleted_users|length }} users</span>
+    </div>
+
+    <form method="POST" action="{{ url_for('restore_users') }}">
+        <div class="mb-3">
+            <button type="submit" class="btn rounded-pill px-4 fw-semibold text-dark border-0 shadow-sm"
+                style="background: linear-gradient(135deg, #86efac, #67e8f9);">
+                Restore Selected
+            </button>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr style="color: rgba(255,255,255,0.7);">
+                        <th class="border-0">
+                            <input type="checkbox" id="selectAllDeleted" class="form-check-input">
+                        </th>
+                        <th class="border-0">ID</th>
+                        <th class="border-0">Name</th>
+                        <th class="border-0">Email</th>
+                        <th class="border-0">Role</th>
+                        <th class="border-0">Deleted At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in deleted_users %}
+                    <tr style="color: white;">
+                        <td class="border-0">
+                            <input type="checkbox" name="selected_deleted_users" value="{{ user.id }}"
+                                class="form-check-input deleted-user-checkbox">
+                        </td>
+                        <td class="border-0">{{ user.id }}</td>
+                        <td class="border-0">{{ user.full_name }}</td>
+                        <td class="border-0">{{ user.email }}</td>
+                        <td class="border-0">
+                            <span
+                                class="badge rounded-pill text-dark {% if user.role == 'superadmin' %}bg-warning{% else %}bg-info{% endif %}">
+                                {{ user.role }}
+                            </span>
+                        </td>
+                        <td class="border-0">{{ user.deleted_at }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center text-white-50 border-0 py-4">No soft deleted users found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </form>
+</div>
+
+<script>
+    const selectAllActive = document.getElementById("selectAllActive");
+    const activeCheckboxes = document.querySelectorAll(".active-user-checkbox");
+
+    if (selectAllActive) {
+        selectAllActive.addEventListener("change", function () {
+            activeCheckboxes.forEach(cb => cb.checked = this.checked);
+        });
+    }
+
+    const selectAllDeleted = document.getElementById("selectAllDeleted");
+    const deletedCheckboxes = document.querySelectorAll(".deleted-user-checkbox");
+
+    if (selectAllDeleted) {
+        selectAllDeleted.addEventListener("change", function () {
+            deletedCheckboxes.forEach(cb => cb.checked = this.checked);
+        });
+    }
+</script>
+{% endblock %}

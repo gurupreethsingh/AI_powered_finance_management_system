@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Update Role | AI Finance Manager{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+        <div class="rounded-5 p-4 p-md-5 border shadow-lg"
+            style="background: linear-gradient(135deg, rgba(59,130,246,0.16), rgba(139,92,246,0.12)); border-color: rgba(255,255,255,0.08) !important;">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+                <div>
+                    <span class="badge rounded-pill px-3 py-2 text-dark fw-semibold"
+                        style="background: linear-gradient(135deg, #a7f3d0, #67e8f9);">
+                        Super Admin Access
+                    </span>
+                    <h2 class="fw-bold text-white mt-3 mb-1">Update User Role</h2>
+                    <p class="text-white-50 mb-0">
+                        Change this user between normal user and superadmin.
+                    </p>
+                </div>
+                <div>
+                    <a href="{{ url_for('all_users') }}"
+                        class="btn rounded-pill px-4 py-2 fw-semibold text-dark border-0 shadow-sm"
+                        style="background: linear-gradient(135deg, #a7f3d0, #67e8f9);">
+                        Back to All Users
+                    </a>
+                </div>
+            </div>
+
+            <div class="rounded-5 p-4 mb-4 border shadow-sm"
+                style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.08) !important;">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="text-white-50 small mb-1">Full Name</div>
+                        <div class="text-white fw-semibold fs-5">{{ user.full_name }}</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="text-white-50 small mb-1">Email</div>
+                        <div class="text-white fw-semibold fs-5">{{ user.email }}</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="text-white-50 small mb-1">Current Role</div>
+                        <div>
+                            <span
+                                class="badge rounded-pill text-dark {% if user.role == 'superadmin' %}bg-warning{% else %}bg-info{% endif %}">
+                                {{ user.role }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="text-white-50 small mb-1">Created At</div>
+                        <div class="text-white fw-semibold">{{ user.created_at }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <form method="POST" action="{{ url_for('update_role', user_id=user.id) }}">
+                <div class="mb-4">
+                    <label class="form-label text-white fw-semibold">Choose New Role</label>
+                    <select name="role" class="form-select form-select-lg rounded-4 border-0 shadow-sm" required
+                        style="background: rgba(255,255,255,0.92);">
+                        <option value="user" {% if user.role=='user' %}selected{% endif %}>User</option>
+                        <option value="superadmin" {% if user.role=='superadmin' %}selected{% endif %}>Super Admin
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-check form-switch mb-4 p-0">
+                    <div class="rounded-4 p-3 border"
+                        style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.08) !important;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="text-white fw-semibold">Quick Toggle View</div>
+                                <div class="text-white-50 small">Select the role above and click update.</div>
+                            </div>
+                            <div class="text-white fw-bold">
+                                {{ 'Super Admin' if user.role == 'superadmin' else 'User' }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn w-100 btn-lg rounded-pill fw-bold text-dark border-0 shadow"
+                    style="background: linear-gradient(135deg, #86efac, #67e8f9);">
+                    Update Role
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

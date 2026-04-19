@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Super Admin Dashboard | AI Finance Manager{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <div class="rounded-5 p-4 p-md-5 border shadow-lg"
+        style="background: linear-gradient(135deg, rgba(59,130,246,0.22), rgba(6,182,212,0.16)); border-color: rgba(255,255,255,0.08) !important;">
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+            <div>
+                <span class="badge rounded-pill px-3 py-2 text-dark fw-semibold"
+                    style="background: linear-gradient(135deg, #a7f3d0, #67e8f9);">
+                    Super Admin Panel
+                </span>
+                <h1 class="fw-bold mt-3 mb-2 text-white">Welcome, {{ current_user_name }}</h1>
+                <p class="text-white-50 mb-0">
+                    Manage users, monitor platform activity, and oversee the AI finance system.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6 col-xl-3">
+        <div class="rounded-5 p-4 h-100 border shadow"
+            style="background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.08) !important;">
+            <div class="text-white-50 mb-2">Total Users</div>
+            <div class="display-6 fw-bold text-info">{{ total_users }}</div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="rounded-5 p-4 h-100 border shadow"
+            style="background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.08) !important;">
+            <div class="text-white-50 mb-2">Total Super Admins</div>
+            <div class="display-6 fw-bold text-warning">{{ total_superadmins }}</div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="rounded-5 p-4 h-100 border shadow"
+            style="background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.08) !important;">
+            <div class="text-white-50 mb-2">Deleted Users</div>
+            <div class="display-6 fw-bold text-danger">{{ deleted_users_count }}</div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="rounded-5 p-4 h-100 border shadow"
+            style="background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.08) !important;">
+            <div class="text-white-50 mb-2">Module Stage</div>
+            <div class="fs-3 fw-bold text-primary">Phase 1</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="rounded-5 p-4 border shadow-lg h-100"
+            style="background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.08) !important;">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="fw-bold text-white mb-0">Recent Registered Users</h4>
+                <a href="{{ url_for('all_users') }}" class="btn btn-sm rounded-pill px-3 text-dark border-0 shadow-sm"
+                    style="background: linear-gradient(135deg, #a7f3d0, #67e8f9);">
+                    Manage Users
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead>
+                        <tr style="color: rgba(255,255,255,0.7);">
+                            <th class="border-0">ID</th>
+                            <th class="border-0">Name</th>
+                            <th class="border-0">Email</th>
+                            <th class="border-0">Role</th>
+                            <th class="border-0">Created</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in recent_users %}
+                        <tr style="color: white;">
+                            <td class="border-0">{{ user.id }}</td>
+                            <td class="border-0">{{ user.full_name }}</td>
+                            <td class="border-0">{{ user.email }}</td>
+                            <td class="border-0">
+                                <span
+                                    class="badge rounded-pill text-dark {% if user.role == 'superadmin' %}bg-warning{% else %}bg-info{% endif %}">
+                                    {{ user.role }}
+                                </span>
+                            </td>
+                            <td class="border-0">{{ user.created_at }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="rounded-5 p-4 border shadow-lg h-100"
+            style="background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.08) !important;">
+            <h4 class="fw-bold text-white mb-3">What comes next</h4>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item bg-transparent text-white-50 border-secondary">Expense & income CRUD</li>
+                <li class="list-group-item bg-transparent text-white-50 border-secondary">Charts dashboard</li>
+                <li class="list-group-item bg-transparent text-white-50 border-secondary">Budget alerts</li>
+                <li class="list-group-item bg-transparent text-white-50 border-secondary">AI insights engine</li>
+                <li class="list-group-item bg-transparent text-white-50 border-secondary">PDF/Excel reports</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
