@@ -1,0 +1,154 @@
+AI POWERED FINANCE MANAGEMENT SYSTEM
+VIVA QUESTIONS & ANSWERS (EASY WITH EXPLANATIONS)
+
+1. What is your project about?
+   My project is an AI-powered personal finance management system that helps users track their income and expenses, analyze their spending habits, and get smart suggestions to improve their financial decisions.
+
+2. Which framework did you use?
+   I used the Flask framework, which is a lightweight Python web framework suitable for building web applications quickly and efficiently.
+
+3. Which database did you use?
+   I used SQLite3 as the database because it is simple, file-based, and does not require any server setup.
+
+4. What is Flask?
+   Flask is a micro web framework in Python that is used to build web applications. It provides basic tools like routing, templates, and request handling.
+
+5. What is SQLite?
+   SQLite is a lightweight relational database that stores data in a single file and is easy to use for small to medium applications.
+
+6. Why did you choose Flask?
+   I chose Flask because it is simple to learn, flexible, and allows quick development without too much configuration.
+
+7. What is the main goal of your project?
+   The main goal is to help users manage their personal finances efficiently and make better financial decisions using AI insights.
+
+8. What are the main features of your project?
+   The main features include user authentication, transaction tracking, dashboard analytics, AI-based insights, report generation, and candlestick prediction.
+
+9. What is user authentication?
+   User authentication is the process of verifying a user’s identity using login credentials like email and password.
+
+10. What is session in Flask?
+    A session is used to store user information after login so that the user remains logged in across different pages.
+
+11. What is a transaction in your project?
+    A transaction is a record of money flow, either as income or expense, stored in the database.
+
+12. What types of transactions are there?
+    There are two types of transactions: income, which is money received, and expense, which is money spent.
+
+13. What are categories in your project?
+    Categories are used to classify transactions, such as Food, Travel, Bills, and Shopping, to better analyze spending.
+
+14. What is a dashboard?
+    A dashboard is a summary page that displays key financial data like total balance, income, expenses, and charts.
+
+15. What charts did you use?
+    I used pie charts to show category-wise expenses and line charts to show monthly trends.
+
+16. What is AI insight?
+    AI insights are smart suggestions generated based on user data, such as identifying overspending or suggesting savings.
+
+17. Give one example of AI insight.
+    An example would be: “You spent 30% more on food this month compared to last month.”
+
+18. How do you detect overspending?
+    Overspending is detected by comparing the current month’s expenses with previous months and identifying significant increases.
+
+19. What is prediction in your project?
+    Prediction refers to estimating future expenses based on past transaction data using simple analysis.
+
+20. What is candlestick prediction?
+    Candlestick prediction uses an AI model to analyze stock chart images and suggest whether to BUY, SELL, or HOLD.
+
+21. Which library did you use for AI model?
+    I used TensorFlow and Keras libraries to load and run the trained model.
+
+22. What is OpenCV used for?
+    OpenCV is used for image processing, such as reading and resizing the uploaded candlestick images.
+
+23. What is preprocessing?
+    Preprocessing is the step where input data, like images, is cleaned and formatted before giving it to the model.
+
+24. Why do you resize the image?
+    The image is resized to match the input size expected by the trained model.
+
+25. What is normalization?
+    Normalization is converting pixel values to a range between 0 and 1 to improve model performance.
+
+26. What is model accuracy?
+    Model accuracy indicates how often the model gives correct predictions compared to actual results.
+
+27. What is confidence score?
+    Confidence score shows how certain the model is about its prediction.
+
+28. What is HTML used for?
+    HTML is used to structure and display content on web pages.
+
+29. What is Bootstrap?
+    Bootstrap is a CSS framework that helps design responsive and attractive web pages quickly.
+
+30. What is Tailwind CSS?
+    Tailwind CSS is a utility-based CSS framework used to create custom designs using predefined classes.
+
+31. What is a route in Flask?
+    A route defines a URL path and maps it to a function that handles the request.
+
+32. What is GET method?
+    GET method is used to retrieve data from the server.
+
+33. What is POST method?
+    POST method is used to send data from the client to the server.
+
+34. What is a template?
+    A template is an HTML file that is dynamically rendered using Flask and Jinja.
+
+35. What is Jinja?
+    Jinja is a template engine used in Flask to embed Python logic inside HTML.
+
+36. What is logout?
+    Logout is the process of ending a user session and returning to the login page.
+
+37. What is pagination?
+    Pagination is dividing large data into smaller pages for better performance and readability.
+
+38. What is search feature?
+    Search allows users to filter transactions based on keywords like title, category, or date.
+
+39. What is export feature?
+    Export feature allows users to download reports in PDF or Excel format.
+
+40. Which library did you use for Excel export?
+    I used openpyxl library to generate Excel files.
+
+41. Which library did you use for PDF export?
+    I used reportlab library to generate PDF reports.
+
+42. What is soft delete?
+    Soft delete marks data as deleted without actually removing it from the database.
+
+43. What is hard delete?
+    Hard delete permanently removes data from the database.
+
+44. What is role-based access?
+    Role-based access restricts features based on user roles like user or superadmin.
+
+45. What is superadmin?
+    Superadmin is a special user who can manage other users and system settings.
+
+46. What is error handling?
+    Error handling is used to manage unexpected errors and prevent application crashes.
+
+47. What are static files?
+    Static files include images, CSS, and JavaScript files used in the frontend.
+
+48. What is .gitignore?
+    .gitignore is a file used to exclude unnecessary files from being uploaded to GitHub.
+
+49. What is your biggest challenge in this project?
+    One of the biggest challenges was integrating AI features with the web application and managing dependencies.
+
+50. What is the future scope of your project?
+    In the future, this project can be enhanced by integrating bank APIs, real-time stock data, and advanced machine learning models.
+
+END OF FILE
